@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
+    require-authentication="anonymous-all">
+
+    <transition name="deleteStudent">
+        <service-call name="delete#Student"/>
+        <default-response url="."/>
+    </transition>
+
+    <actions>
+
+        <entity-find entity-name="Student"
+                     list="studentList"/>
+
+    </actions>
+
+    <widgets>
+
+        <label type="h2" text="Student List"/>
+
+        <link url="../studentForm" text="Create Student"/>
+
+        <form-list name="StudentList"
+                   list="studentList">
+
+            <auto-fields-entity entity-name="Student"/>
+
+            <field name="edit">
+                <default-field>
+                    <link url="../studentForm?studentId=${studentId}"
+                          text="Edit"/>
+                </default-field>
+            </field>
+
+            <field name="delete">
+                <default-field>
+                    <link url="deleteStudent?studentId=${studentId}"
+                          text="Delete"/>
+                </default-field>
+            </field>
+
+        </form-list>
+
+    </widgets>
+
+</screen>

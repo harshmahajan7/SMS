@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
+    require-authentication="anonymous-all">
+
+    <transition name="createStudent">
+        <service-call name="create#Student"/>
+        <default-response url="../studentList"/>
+    </transition>
+
+    <transition name="updateStudent">
+        <service-call name="update#Student"/>
+        <default-response url="../studentList"/>
+    </transition>
+
+    <actions>
+
+        <entity-find-one entity-name="Student"
+                         value-field="student"
+                         auto-field-map="true"/>
+
+    </actions>
+
+    <widgets>
+
+        <label type="h2" text="Student Form"/>
+
+<form-single name="StudentForm"
+             map="student"
+             transition="${student ? 'updateStudent' : 'createStudent'}">
+
+    <auto-fields-service service-name="create#Student"/>
+
+    <field name="submit">
+        <default-field>
+            <submit text="Save"/> 
+             </default-field>
+</field>
+<field name="studentId">
+
+                <!-- When editing -->
+    <conditional-field condition="student">
+        <display/>
+    </conditional-field>
+
+                <!-- When creating -->
+    <conditional-field condition="!student">
+        <text-line/>
+    </conditional-field>
+
+</field>
+
+</form-single>
+
+    </widgets>
+
+</screen>

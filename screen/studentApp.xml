@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<screen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/xml-screen-3.xsd"
+    require-authentication="anonymous-all">
+
+    <subscreens default-item="studentList">
+
+        <subscreens-item name="studentList"
+            menu-title="Student List"
+            location="component://student-management/screen/studentList.xml"/>
+
+        <subscreens-item name="studentForm"
+            menu-title="Add Student"
+            location="component://student-management/screen/studentForm.xml"/>
+
+    </subscreens>
+
+    <widgets>
+
+        <label type="h1" text="Student Management System"/>
+
+        <!-- THIS LINE IS IMPORTANT -->
+        <subscreens-active/>
+
+    </widgets>
+
+</screen>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<services xmlns="http://moqui.org/xsd/service-definition-3.xsd">
+
+    <!-- CREATE STUDENT -->
+
+    <service verb="create" noun="Student" type="entity-auto">
+
+        <in-parameters>
+            <parameter name="studentId" />
+            <parameter name="firstName" />
+            <parameter name="lastName" />
+            <parameter name="email" />
+            <parameter name="course" />
+        </in-parameters>
+
+    </service>
+
+
+    <!-- UPDATE STUDENT -->
+
+    <service verb="update" noun="Student" type="entity-auto">
+
+        <in-parameters>
+            <parameter name="studentId" />
+            <parameter name="firstName" />
+            <parameter name="lastName" />
+            <parameter name="email" />
+            <parameter name="course" />
+        </in-parameters>
+
+    </service>
+
+
+    <!-- DELETE STUDENT -->
+
+    <service verb="delete" noun="Student" type="entity-auto">
+
+        <in-parameters>
+            <parameter name="studentId" />
+        </in-parameters>
+
+    </service>
+
+</services>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<moqui-conf xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="http://moqui.org/xsd/moqui-conf-3.xsd">
+
+    <screen-facade>
+        <screen location="component://webroot/screen/webroot/apps.xml">
+            <subscreens-item name="student"
+                menu-title="Student Management"
+                menu-index="95"
+                location="component://student-management/screen/studentApp.xml"/>
+        </screen>
+    </screen-facade>
+
+</moqui-conf>
